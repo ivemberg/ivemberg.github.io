@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il mio 2026 in 7 app · Ivo Junior Bettini</title>
+<meta name="description" content="Sette app uscite nel 2026, da provare qui: Recevia, Slottami, Hai pagato?, Lullabox, Tesserarius, Kebapp e Codametro.">
+<meta property="og:title" content="Il mio 2026 in 7 app">
+<meta property="og:description" content="Sette app uscite nel 2026. Toccale, provale, scaricale.">
+<meta property="og:image" content="https://ivemberg.github.io/2026/anteprima.png">
+<meta property="og:url" content="https://ivemberg.github.io/2026/">
+<meta name="theme-color" content="#0d0b1a">
+<link rel="icon" href="icone/lullabox.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Instrument Serif',Georgia,serif}
+html,body{height:100%;background:#0d0b1a;color:#fff;font-family:var(--sans);overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+.bg{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 20%,var(--c1,#2a2350) 0%,#0d0b1a 70%);transition:background .6s}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.phone{position:relative;width:100%;height:100%;overflow:hidden;background:#0d0b1a}
+@media (min-width:600px){
+  .phone{width:min(430px,calc((100svh - 40px)*.5));height:min(900px,calc(100svh - 40px));border-radius:36px;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+}
+
+.bars{position:absolute;z-index:20;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px}
+.bars button{flex:1;height:14px;display:flex;align-items:center}
+.bars i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff;transition:width .35s}
+.bars button.done i b{width:100%}
+.head{position:absolute;z-index:20;top:calc(env(safe-area-inset-top) + 30px);left:16px;right:16px;display:flex;align-items:center;gap:10px;font-size:13px;opacity:.92}
+.head img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.6)}
+.head span{opacity:.65}
+.head .share{margin-left:auto;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600}
+
+.track{position:absolute;inset:0;display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.slide{position:relative;flex:0 0 100%;height:100%;padding:calc(env(safe-area-inset-top) + 78px) 22px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;background:radial-gradient(130% 90% at 50% 0%,var(--c1) 0%,color-mix(in srgb,var(--c1) 45%,#05040c) 62%,#05040c 100%);overflow:hidden}
+.slide::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 30% at 85% 15%,color-mix(in srgb,var(--c2) 40%,transparent),transparent 70%);pointer-events:none}
+
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;position:relative}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.app{display:flex;align-items:center;gap:14px;margin-top:14px;position:relative}
+.app img{width:64px;height:64px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)}
+.app h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em}
+.tag{margin-top:10px;font-size:16px;line-height:1.4;opacity:.88;position:relative;max-width:34ch}
+.plat{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.plat span{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12);letter-spacing:.03em}
+.plat span.soon{background:none;border:1px dashed rgba(255,255,255,.35);opacity:.8}
+
+.demo{position:relative;flex:1;min-height:0;margin:18px 0 14px;border-radius:26px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+.hint{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:12px;opacity:.6;letter-spacing:.04em;pointer-events:none}
+.hint::before{content:"👆 "}
+
+.cta{position:relative;display:flex;gap:8px}
+.cta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;background:#fff;color:#0d0b1a;text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s}
+.cta a.alt{background:rgba(255,255,255,.14);color:#fff}
+.cta a:active{transform:scale(.97)}
+.cta svg{width:18px;height:18px}
+.cta .wait{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:16px;border:1px dashed rgba(255,255,255,.35);font-size:14px;opacity:.85}
+.web{position:relative;text-align:center;margin-top:10px;font-size:13px}
+.web a{color:#fff;opacity:.75}
+
+.intro{justify-content:center;text-align:center}
+.intro .year{font-family:var(--serif);font-size:min(38vw,170px);line-height:.85;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;margin-top:8px;position:relative}
+.intro h1 em{opacity:.85}
+.intro p{margin:14px auto 0;max-width:30ch;font-size:15px;line-height:1.45;opacity:.8;position:relative}
+.orbit{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:26px auto 0}
+.orbit button{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.orbit button img{width:100%;height:100%;display:block;transition:transform .2s}
+.orbit button:active img{transform:scale(.88)}
+.orbit .core{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1.3;opacity:.75;pointer-events:none}
+.start{margin:24px auto 0;padding:15px 28px;border-radius:99px;background:#fff;color:#0d0b1a;font-weight:600;font-size:15px;position:relative}
+
+.fine{overflow-y:auto}
+.fine h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;position:relative}
+.fine h2 em{opacity:.8}
+.fine .lead{position:relative;margin-top:8px;font-size:15px;opacity:.8;line-height:1.45}
+.grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.grid .card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.grid .card .top{display:flex;align-items:center;gap:9px}
+.grid .card img{width:40px;height:40px;border-radius:10px}
+.grid .card b{font-size:14px;font-weight:600;display:block}
+.grid .card small{font-size:11px;opacity:.6}
+.grid .card .links{display:flex;gap:5px;flex-wrap:wrap}
+.grid .card a{font-size:11px;padding:5px 8px;border-radius:99px;background:#fff;color:#0d0b1a;text-decoration:none;font-weight:600}
+.grid .card a.alt{background:rgba(255,255,255,.16);color:#fff}
+.grid .card .wait{font-size:11px;padding:5px 8px;border-radius:99px;border:1px dashed rgba(255,255,255,.3);opacity:.75}
+.grid .card:last-child{grid-column:span 2}
+.thanks{position:relative;margin-top:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.5}
+.thanks .row{display:flex;gap:8px;margin-top:12px}
+.thanks .row a,.thanks .row button{flex:1;text-align:center;padding:11px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600;font-size:13px}
+.again{display:block;margin:14px auto 4px;font-size:13px;opacity:.6;position:relative}
+
+/* Recevia */
+.receipt{width:min(250px,80%);background:#fbfaf6;color:#222;border-radius:6px 6px 0 0;padding:16px 16px 10px;font-family:ui-monospace,Menlo,monospace;font-size:12px;box-shadow:0 20px 40px rgba(0,0,0,.35);position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#fbfaf6 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#fbfaf6 0) 0 0/12px 8px}
+.receipt h4{font-size:12px;text-align:center;letter-spacing:.1em;margin-bottom:8px}
+.receipt .empty{text-align:center;opacity:.5;padding:6px 0}
+.receipt .line{display:flex;justify-content:space-between;gap:8px;padding:3px 0;animation:in .35s both}
+.receipt .tot{border-top:1px dashed #999;margin-top:6px;padding-top:6px;font-weight:700;display:flex;justify-content:space-between}
+.btns{display:flex;gap:8px;margin-top:22px;position:relative}
+.pill{padding:11px 16px;border-radius:99px;background:#fff;color:#0d0b1a;font-weight:600;font-size:14px;transition:transform .15s,opacity .2s}
+.pill.ghost{background:rgba(255,255,255,.14);color:#fff}
+.pill:active{transform:scale(.95)}
+.pill[disabled]{opacity:.35;pointer-events:none}
+.pdf{position:absolute;left:16px;right:16px;bottom:16px;padding:14px;border-radius:16px;background:#fff;color:#0d0b1a;display:flex;align-items:center;gap:12px;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-size:13px;z-index:3}
+.pdf.on{transform:none}
+.pdf i{font-style:normal;flex:none;width:38px;height:46px;border-radius:5px;background:#e5484d;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+
+/* Slottami */
+.agenda{display:grid;grid-template-columns:42px repeat(3,1fr);gap:6px;width:100%;max-width:330px;font-size:12px}
+.agenda .h{text-align:center;opacity:.7;font-size:11px;padding-bottom:2px}
+.agenda .t{opacity:.55;font-size:11px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.slot{height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;transition:background .2s}
+.slot.busy{background:rgba(255,255,255,.08);opacity:.55}
+.slot.free{border:1.5px dashed rgba(255,255,255,.4);font-weight:600}
+.slot.mine{background:#fff;color:#3b2fc4;font-weight:700;border:0;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.note{margin-top:14px;font-size:13px;opacity:.8;min-height:2.8em;text-align:center;max-width:30ch}
+
+/* Hai pagato? */
+.road{position:relative;width:100%;height:150px;margin-top:10px}
+.road .asph{position:absolute;left:-16px;right:-16px;top:60px;height:70px;background:#2a2d36;border-top:3px solid #fff3;border-bottom:3px solid #fff3}
+.road .asph::after{content:"";position:absolute;left:0;right:0;top:33px;height:4px;background:repeating-linear-gradient(90deg,#fff9 0 24px,transparent 24px 48px)}
+.gantry{position:absolute;left:58%;top:0;width:12px;height:132px}
+.gantry::before{content:"PEDEMONTANA";position:absolute;left:-58px;top:6px;width:128px;height:30px;border-radius:6px;background:#1f5a2e;box-shadow:inset 0 0 0 2px #fff6;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.08em}
+.gantry i{position:absolute;left:4px;top:36px;width:4px;height:96px;background:#aab}
+.car{position:absolute;left:-90px;top:76px;width:76px;height:38px;transition:left 2.2s cubic-bezier(.45,0,.55,1)}
+.car.go{left:calc(100% + 20px)}
+.notif{position:absolute;left:12px;right:12px;top:12px;padding:12px;border-radius:16px;background:rgba(250,250,252,.97);color:#111;display:flex;gap:10px;align-items:flex-start;transform:translateY(-150%);transition:transform .45s cubic-bezier(.2,.9,.3,1.15);font-size:12.5px;line-height:1.35;z-index:3}
+.notif.on{transform:none}
+.notif img{width:34px;height:34px;border-radius:8px}
+.notif b{font-size:13px}
+.paid{margin-top:12px;font-size:13px;opacity:.85;min-height:1.4em;text-align:center}
+
+/* Lullabox */
+.box{position:relative;width:220px;height:150px;margin-top:16px;perspective:600px}
+.box .body{position:absolute;inset:50px 0 0;border-radius:10px;background:linear-gradient(180deg,#7a1c26,#4a0a12);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 2px 0 #fff2}
+.box .lid{position:absolute;left:0;right:0;top:20px;height:36px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#8c2531,#5e0f19);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);box-shadow:inset 0 2px 0 #fff3;z-index:2}
+.box.open .lid{transform:rotateX(110deg)}
+.box .cyl{position:absolute;left:40px;right:40px;top:62px;height:26px;border-radius:13px;background:repeating-linear-gradient(90deg,#d9b98c 0 6px,#b8956a 6px 12px);box-shadow:inset 0 -4px 6px #0004}
+.box.open .cyl{animation:spin .4s linear infinite}
+@keyframes spin{to{background-position:24px 0}}
+.box .comb{position:absolute;left:40px;right:40px;top:96px;display:flex;gap:3px}
+.box .comb i{flex:1;height:30px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#e9e3d6,#a59f92);transform-origin:top;transition:transform .12s}
+.box .comb i.hit{transform:scaleY(.8);background:#fff}
+.notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.notes span{position:absolute;bottom:40%;font-size:20px;animation:float 1.6s ease-out forwards;color:#f3d9a8}
+@keyframes float{to{transform:translate(var(--dx),-170px) rotate(var(--r));opacity:0}}
+.namefield{display:flex;gap:8px;margin-top:18px;width:100%;max-width:300px;position:relative}
+.namefield input{flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 14px;background:rgba(255,255,255,.14);outline:none;font-size:16px}
+.namefield input::placeholder{color:#fff9}
+.melody-of{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:19px;opacity:.9;min-height:1.3em}
+
+/* Tesserarius */
+.wallet{position:relative;width:250px;height:250px;margin-top:20px}
+.wallet .pocket{position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:18px;background:linear-gradient(180deg,#9a5a2c,#6e3d1b);box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 2px 0 #fff2;z-index:10;pointer-events:none}
+.wallet .pocket::after{content:"";position:absolute;inset:10px;border-radius:12px;border:1.5px dashed #e6d6c155}
+.tcard{position:absolute;left:14px;right:14px;height:140px;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.tcard small{font-weight:500;font-size:11px;opacity:.8}
+.tcard .code{height:38px;border-radius:4px;background:#fff;padding:5px 8px;opacity:0;transition:opacity .3s}
+.tcard .code i{display:block;height:100%;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.tcard.out{transform:translateY(-118px) !important;z-index:30 !important}
+.tcard.out .code{opacity:1}
+
+/* Kebapp */
+.demo.k{padding:0}
+.map{position:absolute;inset:0;background:#efe6d8}
+.map::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 30%,#fff 30% 33%,transparent 33%),
+ linear-gradient(0deg,transparent 46%,#fff 46% 50%,transparent 50%),
+ linear-gradient(90deg,transparent 72%,#fff 72% 74%,transparent 74%),
+ linear-gradient(0deg,transparent 18%,#fff 18% 20%,transparent 20%),
+ linear-gradient(32deg,transparent 60%,#fff 60% 62%,transparent 62%)}
+.map .park{position:absolute;left:4%;top:56%;width:24%;height:28%;border-radius:12px;background:#cfe3c0}
+.map .river{position:absolute;right:-10%;top:-10%;width:22%;height:130%;background:#bcd7ea;transform:rotate(14deg)}
+.pin{position:absolute;width:38px;height:38px;margin:-38px 0 0 -19px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#b83f0b;box-shadow:0 6px 12px rgba(0,0,0,.3);transition:transform .2s,background .2s;animation:drop .5s both}
+.pin span{display:block;transform:rotate(45deg);font-size:17px;line-height:38px;text-align:center}
+.pin.sel{background:#1c1c1c;transform:rotate(-45deg) scale(1.15)}
+@keyframes drop{from{transform:rotate(-45deg) translate(30px,-30px);opacity:0}}
+.kcard{position:absolute;left:10px;right:10px;bottom:10px;padding:12px 14px;border-radius:16px;background:#fff;color:#1c1c1c;font-size:13px;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);z-index:3}
+.kcard.on{transform:none}
+.kcard b{font-size:15px}
+.kcard .votes{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.kcard .votes span{padding:4px 8px;border-radius:99px;background:#f4ece2;font-size:11.5px}
+.kcard .votes span.ok{background:#e3f4e1;color:#1f6b2c;font-weight:600}
+.demo.k .hint{color:#5a3a20;opacity:.85;z-index:2}
+
+/* Codametro */
+.airports{display:flex;gap:6px;margin-top:14px}
+.airports button{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600;letter-spacing:.04em}
+.airports button.on{background:#fff;color:#33298a}
+.wait-big{margin-top:14px;font-family:var(--serif);font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.wait-big small{font-family:var(--sans);font-size:15px;opacity:.7;margin-left:4px}
+.queue{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%;max-width:300px;min-height:56px;margin-top:12px}
+.queue i{width:10px;height:22px;border-radius:5px 5px 3px 3px;background:#c9b6aa;animation:in .3s both}
+.slider{width:100%;max-width:300px;margin-top:14px}
+.slider input{width:100%;accent-color:#fff}
+.slider .lbl{display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:4px}
+.example{margin-top:6px;font-size:11px;opacity:.5}
+
+@media (max-height:720px){
+  .app{margin-top:10px}.app img{width:50px;height:50px;border-radius:12px}.app h2{font-size:32px}.tag{font-size:14px}.plat{display:none}.demo{margin:12px 0 10px}
+  .orbit{width:min(64vw,250px);margin-top:16px}.intro .year{font-size:110px}.box{transform:scale(.85);margin-top:0}.wallet{transform:scale(.85);margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="stage">
+ <main class="phone" id="phone">
+  <nav class="bars" id="bars" aria-label="Storie"></nav>
+  <header class="head">
+   <img src="ivo.jpg" alt="" id="headIcon">
+   <strong>Ivo Junior Bettini</strong><span id="headWhen">2026</span>
+   <button class="share" id="share">Condividi</button>
+  </header>
+  <div class="track" id="track"></div>
+ </main>
+</div>
+
+<script>
+const APPS = [
+ {id:'recevia', name:'Recevia', month:'Marzo', c1:'#1142bd', c2:'#aec7a2',
+  tag:'Trasferte e scontrini in ordine, con il report PDF pronto da consegnare.',
+  plat:['iPhone','Android'],
+  ios:'https://apps.apple.com/it/app/recevia/id6760703339',
+  play:'https://play.google.com/store/apps/details?id=com.ivemberg.recevia'},
+ {id:'slottami', name:'Slottami', month:'Settembre', c1:'#5c4de5', c2:'#a79cff',
+  tag:"L'agenda delle guide per le autoscuole: istruttori e allievi prenotano gli slot, addio diario di carta.",
+  plat:['iPhone','Android','Web'],
+  ios:'https://apps.apple.com/it/app/slottami-autoscuole/id6804824586',
+  play:'https://play.google.com/store/apps/details?id=com.slottami.app',
+  web:'https://www.slottami.it'},
+ {id:'haipagato', name:'Hai pagato?', month:'Ottobre', c1:'#2f60e6', c2:'#acbce9',
+  tag:'Area C e pedaggi free flow senza multe: ti ricorda di pagare quando passi sotto un portale.',
+  plat:['iPhone','Android'],
+  ios:'https://apps.apple.com/it/app/hai-pagato/id6816096003',
+  play:'https://play.google.com/store/apps/details?id=com.ivemberg.haipagato'},
+ {id:'lullabox', name:'Lullabox', month:'Ottobre', c1:'#6a1420', c2:'#c9a67e',
+  tag:'Il carillon da tasca: ogni nome ha la sua melodia. Su iPhone Duo il telefono è la scatola.',
+  plat:['iPhone'],
+  ios:'https://apps.apple.com/it/app/lullabox/id6824311897'},
+ {id:'tesserarius', name:'Tesserarius', month:'Novembre', c1:'#8a4f25', c2:'#e6d6c1',
+  tag:'Le carte fedeltà in un portatessere di pelle: tocchi una carta e la sfili, come nel portafoglio vero.',
+  plat:['iPhone','Android'],
+  ios:'https://apps.apple.com/it/app/id6832230698',
+  play:'https://play.google.com/store/apps/details?id=com.ivemberg.tesserarius'},
+ {id:'kebapp', name:'Kebapp', month:'Dicembre', c1:'#b83f0b', c2:'#ffcf8a',
+  tag:'Il kebab buono, anche alle 2: i kebabbari su una mappa, con i voti su carne, pane e salse.',
+  plat:['iPhone'], soon:'Android a breve',
+  ios:'https://apps.apple.com/it/app/kebapp/id6848560351'},
+ {id:'codametro', name:'Codametro', month:'Dicembre', c1:'#33298a', c2:'#c9b6aa',
+  tag:'Quanto si aspetta ai controlli in 40 aeroporti, e a che ora conviene arrivare.',
+  plat:['iPhone'], soon:'Android a breve',
+  ios:'https://apps.apple.com/it/app/codametro/id6848162590'}
+];
+
+const ua = navigator.userAgent;
+const OS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document) ? 'ios' : /Android/.test(ua) ? 'android' : 'desk';
+const APPLE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.700 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.2 9.1 2.8-2.8L5.4 1.2c-.4-.2-.8-.2-1.1-.1l10.5 9.8zm0 2.2L4.3 22.9c.3.1.7.1 1.1-.1l12.2-6.9-2.8-2.8zm6.4-2.9-2.9-1.6-3.1 3.1 3.1 3.1 2.9-1.6c.9-.5.9-2.5 0-3z"/></svg>';
+const link=(href,cls,html)=>`<a href="${href}" target="_blank" rel="noopener"${cls?` class="${cls}"`:''}>${html}</a>`;
+
+function ctaHTML(a){
+  if (OS==='ios') return link(a.ios,'',APPLE+'Scarica gratis');
+  if (OS==='android') return a.play ? link(a.play,'',PLAY+'Scarica da Google Play') : `<div class="wait">${a.soon||'Per ora solo su iPhone'}</div>`;
+  return link(a.ios,'',APPLE+'App Store') + (a.play ? link(a.play,'alt',PLAY+'Google Play') : '');
+}
+
+const DEMOS = {
+ recevia:`<div class="hint">Aggiungi gli scontrini della trasferta</div>
+  <div class="receipt"><h4>TRASFERTA · ROMA</h4><div class="lines"><div class="empty">nessuno scontrino</div></div><div class="tot"><span>TOTALE</span><span class="sum">0,00 €</span></div></div>
+  <div class="btns"><button class="pill add">+ Scontrino</button><button class="pill ghost mk" disabled>Crea PDF</button></div>
+  <div class="pdf"><i>PDF</i><div><b>Nota spese pronta</b><br><span class="pdfinfo"></span></div></div>`,
+ slottami:`<div class="hint">Prenota una guida libera</div>
+  <div class="agenda"></div><div class="note">Gli slot tratteggiati sono liberi</div>`,
+ haipagato:`<div class="notif"><img src="icone/haipagato.jpg" alt=""><div><b>Hai pagato?</b><br>Sei passato sotto un portale della Pedemontana: ricordati di pagare entro 15 giorni.</div></div>
+  <div class="hint">Fai partire la macchina</div>
+  <div class="road"><div class="asph"></div><div class="gantry"><i></i></div>
+   <svg class="car" viewBox="0 0 76 38"><rect x="4" y="12" width="68" height="18" rx="7" fill="#f5f6fa"/><path d="M18 13 L26 3 H50 L60 13Z" fill="#f5f6fa"/><path d="M24 12 L29 6 H37 V12Z M40 12 V6 H48 L54 12Z" fill="#8fb3ff"/><circle cx="20" cy="31" r="6" fill="#111"/><circle cx="56" cy="31" r="6" fill="#111"/><rect x="68" y="16" width="4" height="4" rx="1" fill="#ffd84d"/></svg>
+  </div>
+  <div class="btns"><button class="pill drive">Guida</button><button class="pill ghost pay" disabled>Pagato ✓</button></div>
+  <div class="paid"></div>`,
+ lullabox:`<div class="hint">Scrivi un nome e ascolta la sua melodia 🔊</div>
+  <div class="notes"></div>
+  <div class="box"><div class="lid"></div><div class="body"></div><div class="cyl"></div><div class="comb">${'<i></i>'.repeat(10)}</div></div>
+  <div class="melody-of"></div>
+  <form class="namefield"><input maxlength="14" placeholder="Un nome…" value="Giulia" aria-label="Nome"><button class="pill">Suona</button></form>`,
+ tesserarius:`<div class="hint">Tocca una carta per sfilarla</div>
+  <div class="wallet"><div class="pocket"></div></div>`,
+ kebapp:`<div class="map"><div class="river"></div><div class="park"></div></div><div class="kcard"></div>
+  <div class="hint">Tocca un kebabbaro</div>`,
+ codametro:`<div class="hint">A che ora arrivi in aeroporto?</div>
+  <div class="airports"><button class="on" data-k="1.25">MXP</button><button data-k=".8">LIN</button><button data-k="1.1">BGY</button><button data-k="1.4">FCO</button></div>
+  <div class="wait-big"><span class="min">0</span><small>min di coda</small></div>
+  <div class="queue"></div>
+  <div class="slider"><input type="range" min="5" max="22" step=".25" value="7" aria-label="Ora di arrivo"><div class="lbl"><span>05:00</span><b class="ora">07:00</b><span>22:00</span></div></div>
+  <div class="example">Numeri di esempio</div>`
+};
+
+const track=document.getElementById('track'), bars=document.getElementById('bars');
+const slides=[];
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+
+slides.push(el(`<section class="slide intro" style="--c1:#2a2350;--c2:#7a6cff">
+  <div class="year">2026</div>
+  <h1>Sette app,<br><em>un anno.</em></h1>
+  <p>Le ho fatte la sera, una dopo l'altra. Provale qui, e se ti piacciono scaricale.</p>
+  <div class="orbit">${APPS.map((a,i)=>`<button data-go="${i+1}" aria-label="${a.name}"><img src="icone/${a.id}.jpg" alt=""></button>`).join('')}<div class="core">tocca<br>un'icona</div></div>
+  <button class="start" data-go="1">Inizia →</button>
+</section>`));
+
+APPS.forEach((a,i)=>{
+  slides.push(el(`<section class="slide" data-app="${a.id}" style="--c1:${a.c1};--c2:${a.c2}">
+   <div class="meta"><span>${i+1} / 7</span><span class="dot"></span><span>Uscita a ${a.month.toLowerCase()}</span></div>
+   <div class="app"><img src="icone/${a.id}.jpg" alt=""><h2>${a.name}</h2></div>
+   <p class="tag">${a.tag}</p>
+   <div class="plat">${a.plat.map(p=>`<span>${p}</span>`).join('')}${a.soon?`<span class="soon">${a.soon}</span>`:''}</div>
+   <div class="demo${a.id==='kebapp'?' k':''}" data-demo="${a.id}">${DEMOS[a.id]}</div>
+   <div class="cta">${ctaHTML(a)}</div>
+   ${a.web?`<div class="web"><a href="${a.web}" target="_blank" rel="noopener">oppure apri slottami.it ↗</a></div>`:''}
+  </section>`));
+});
+
+function finalLinks(a){
+  let h=link(a.ios,'','App Store');
+  if (a.play) h+=link(a.play,'alt','Google Play');
+  if (a.web) h+=link(a.web,'alt','Web');
+  if (a.soon) h+=`<span class="wait">${a.soon}</span>`;
+  return h;
+}
+slides.push(el(`<section class="slide fine" style="--c1:#2a2350;--c2:#ff8a5c">
+  <h2>Tutte e sette,<br><em>in un posto.</em></h2>
+  <p class="lead">Grazie a chi le ha provate, votate e consigliate quest'anno. Ci vediamo nel 2027.</p>
+  <div class="grid">${APPS.map(a=>`<div class="card"><div class="top"><img src="icone/${a.id}.jpg" alt=""><div><b>${a.name}</b><small>${a.month} 2026</small></div></div><div class="links">${finalLinks(a)}</div></div>`).join('')}
+  </div>
+  <div class="thanks">Ogni app ha la sua pagina di supporto, e rispondo io, di persona.
+   <div class="row"><button class="share2">Condividi la pagina</button>${link('https://ivemberg.github.io/portfolio/','','Chi sono')}</div>
+  </div>
+  <button class="again" data-go="0">↺ Ricomincia</button>
+</section>`));
+
+slides.forEach(s=>track.appendChild(s));
+slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Storia '+(i+1));b.innerHTML='<i><b></b></i>';b.onclick=()=>go(i);bars.appendChild(b)});
+
+let cur=0;
+const bg=document.getElementById('bg'), headIcon=document.getElementById('headIcon'), headWhen=document.getElementById('headWhen');
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  track.style.transform=`translateX(${-cur*100}%)`;
+  [...bars.children].forEach((b,k)=>b.classList.toggle('done',k<=cur));
+  const s=slides[cur]; bg.style.setProperty('--c1',s.style.getPropertyValue('--c1'));
+  const a=APPS[cur-1];
+  headIcon.src=a?`icone/${a.id}.jpg`:'ivo.jpg';
+  headWhen.textContent=a?`${a.month.toLowerCase()} 2026`:'2026';
+  history.replaceState(null,'',a?'#'+a.id:(cur===0?location.pathname:'#tutte'));
+  onEnter(s);
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+// tocco ai lati e swipe, ma non dentro le prove o sui pulsanti
+const INTER='.demo,button,a,input,form,.grid';
+let sx=0,sy=0,st=0,down=false;
+track.addEventListener('pointerdown',e=>{if(e.target.closest(INTER))return;down=true;sx=e.clientX;sy=e.clientY;st=Date.now()});
+track.addEventListener('pointerup',e=>{
+  if(!down)return;down=false;
+  const dx=e.clientX-sx,dy=e.clientY-sy,r=track.getBoundingClientRect();
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1));return}
+  if(Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-st<500)go(cur+((e.clientX-r.left)>r.width*.33?1:-1));
+});
+// swipe anche partendo dentro la prova, se è chiaramente orizzontale
+let dsx=0,dsy=0;
+track.addEventListener('touchstart',e=>{const t=e.touches[0];dsx=t.clientX;dsy=t.clientY},{passive:true});
+track.addEventListener('touchend',e=>{if(!e.target.closest('.demo')||e.target.closest('input'))return;const t=e.changedTouches[0],dx=t.clientX-dsx,dy=t.clientY-dsy;if(Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+
+async function share(){
+  const data={title:'Il mio 2026 in 7 app',text:'Sette app uscite nel 2026: provale qui',url:'https://ivemberg.github.io/2026/'};
+  try{ if(navigator.share) await navigator.share(data); else {await navigator.clipboard.writeText(data.url); toast('Link copiato')} }catch(_){}
+}
+document.getElementById('share').onclick=share;
+document.querySelector('.share2').onclick=share;
+function toast(t){const d=el(`<div style="position:absolute;z-index:50;left:50%;bottom:40px;transform:translateX(-50%);padding:10px 16px;border-radius:99px;background:#fff;color:#111;font-size:13px;font-weight:600">${t}</div>`);document.getElementById('phone').appendChild(d);setTimeout(()=>d.remove(),1600)}
+
+const orbit=document.querySelector('.orbit'),orbitBtns=[...orbit.querySelectorAll('button')];
+let ang=-Math.PI/2;
+(function spin(){if(cur===0){ang+=.003;const R=orbit.clientWidth*.41;
+ orbitBtns.forEach((b,i)=>{const t=ang+i*2*Math.PI/7;b.style.transform=`translate(${Math.cos(t)*R}px,${Math.sin(t)*R}px)`})}
+ requestAnimationFrame(spin)})();
+
+const inited=new Set();
+function onEnter(s){const d=s.querySelector('.demo');if(!d)return;const id=d.dataset.demo;if(inited.has(id))return;inited.add(id);INIT[id](d)}
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+
+const INIT={
+ recevia(d){
+  const items=[['Treno Milano–Roma',49.9],['Taxi stazione',18.5],['Pranzo cliente',32],['Hotel 1 notte',89],['Caffè',1.3],['Metro',2.2]];
+  let k=0,sum=0;const lines=d.querySelector('.lines'),sumEl=d.querySelector('.sum'),mk=d.querySelector('.mk'),pdf=d.querySelector('.pdf');
+  d.querySelector('.add').onclick=()=>{const [n,v]=items[k%items.length];k++;sum+=v;
+   lines.querySelector('.empty')?.remove();
+   lines.insertAdjacentHTML('beforeend',`<div class="line"><span>${n}</span><span>${eur(v)}</span></div>`);
+   if(lines.children.length>5)lines.firstElementChild.remove();
+   sumEl.textContent=eur(sum);mk.disabled=k<2;pdf.classList.remove('on')};
+  mk.onclick=()=>{d.querySelector('.pdfinfo').textContent=`${k} scontrini · ${eur(sum)}`;pdf.classList.add('on')};
+ },
+ slottami(d){
+  const ag=d.querySelector('.agenda'),note=d.querySelector('.note');
+  const days=['Lun','Mar','Mer'],hours=['15:00','16:00','17:00','18:00'];
+  const busy={'0-0':'Marco','0-2':'Sara','1-1':'Luca','1-3':'Anna','2-0':'Paolo','2-1':'Elisa','2-3':'Teo'};
+  let h='<div></div>'+days.map(x=>`<div class="h">${x}</div>`).join('');
+  hours.forEach((t,r)=>{h+=`<div class="t">${t}</div>`;days.forEach((_,c)=>{const b=busy[c+'-'+r];h+=b?`<div class="slot busy">${b}</div>`:`<button class="slot free" data-d="${days[c]}" data-t="${t}">Libero</button>`})});
+  ag.innerHTML=h;
+  ag.addEventListener('click',e=>{const s=e.target.closest('.slot.free,.slot.mine');if(!s)return;
+   if(s.classList.contains('mine')){s.className='slot free';s.textContent='Libero';note.textContent='Guida annullata: lo slot torna libero';return}
+   ag.querySelectorAll('.slot.mine').forEach(m=>{m.className='slot free';m.textContent='Libero'});
+   s.className='slot mine';s.textContent='Tu ✓';note.textContent=`Guida prenotata: ${s.dataset.d} alle ${s.dataset.t}. L'istruttore la vede subito.`});
+ },
+ haipagato(d){
+  const car=d.querySelector('.car'),notif=d.querySelector('.notif'),drive=d.querySelector('.drive'),pay=d.querySelector('.pay'),paid=d.querySelector('.paid');
+  drive.onclick=()=>{drive.disabled=true;pay.disabled=true;paid.textContent='';notif.classList.remove('on');car.style.transition='none';car.classList.remove('go');void car.offsetWidth;car.style.transition='';car.classList.add('go');
+   setTimeout(()=>{notif.classList.add('on');pay.disabled=false;navigator.vibrate&&navigator.vibrate(30)},1300);
+   setTimeout(()=>{drive.disabled=false;drive.textContent='Ripassa'},2300)};
+  pay.onclick=()=>{notif.classList.remove('on');pay.disabled=true;paid.textContent='Pagato. Niente multa, questa volta 🎉'};
+ },
+ lullabox(d){
+  const box=d.querySelector('.box'),comb=[...d.querySelectorAll('.comb i')],notes=d.querySelector('.notes'),of=d.querySelector('.melody-of'),form=d.querySelector('form'),input=form.querySelector('input');
+  const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760];
+  let ctx,playing=false;
+  function bell(f,t){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+   o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*4.02;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.005);g.gain.exponentialRampToValueAtTime(.0008,t+1.6);
+   g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.06,t+.003);g2.gain.exponentialRampToValueAtTime(.0005,t+.35);
+   o.connect(g).connect(ctx.destination);o2.connect(g2).connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+.4)}
+  form.onsubmit=e=>{e.preventDefault();if(playing)return;
+   const name=(input.value.trim()||'Lullabox');
+   const letters=[...name.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')];if(!letters.length)return;
+   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+   const seq=letters.map((ch,i)=>(ch.charCodeAt(0)-97+i*3)%10);seq.push(seq[0]);
+   playing=true;box.classList.add('open');of.textContent='La melodia di '+name;input.blur();
+   const t0=ctx.currentTime+.15,step=.3;
+   seq.forEach((n,i)=>{const extra=i===seq.length-1?.15:0;bell(SCALE[n],t0+i*step+extra);
+    setTimeout(()=>{comb[n].classList.add('hit');setTimeout(()=>comb[n].classList.remove('hit'),140);
+     const s=document.createElement('span');s.textContent=i%2?'♪':'♫';s.style.left=(30+Math.random()*40)+'%';s.style.setProperty('--dx',(Math.random()*80-40)+'px');s.style.setProperty('--r',(Math.random()*60-30)+'deg');notes.appendChild(s);setTimeout(()=>s.remove(),1700)},(.15+i*step+extra)*1000)});
+   setTimeout(()=>{playing=false;box.classList.remove('open')},(.15+seq.length*step+1.2)*1000)};
+ },
+ tesserarius(d){
+  const w=d.querySelector('.wallet');
+  const cards=[["Caffè dell'angolo",'10 timbri = 1 caffè','#2b4a3a'],['Libreria Pagine','Tessera n. 0428','#7a2531'],['Palestra Forma','Socio dal 2024','#1f3c88'],['Mercato Fresco','Punti: 1.240','#d68a1c']];
+  cards.forEach(([n,s,c],i)=>{w.insertAdjacentHTML('beforeend',`<button class="tcard" style="background:${c};color:#fff;bottom:${64-i*16}px;z-index:${i+1}"><span>${n}<br><small>${s}</small></span><span class="code"><i></i></span></button>`)});
+  w.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(!c)return;const was=c.classList.contains('out');w.querySelectorAll('.tcard').forEach(x=>x.classList.remove('out'));if(!was)c.classList.add('out')});
+ },
+ kebapp(d){
+  const map=d.querySelector('.map'),card=d.querySelector('.kcard');
+  const shops=[[24,30,'Da Kemal','4,7',[5,4,5],true],[58,24,'Anatolia Grill','4,4',[4,5,4],true],[44,60,'Kebab Notturno','4,1',[4,4,3],false],[78,52,'Bosforo','4,8',[5,5,5],true]];
+  shops.forEach(([x,y,n,r,v,real],i)=>{const p=el(`<button class="pin" style="left:${x}%;top:${y}%;animation-delay:${i*.12}s" aria-label="${n}"><span>🥙</span></button>`);
+   p.onclick=()=>{map.querySelectorAll('.pin').forEach(q=>q.classList.remove('sel'));p.classList.add('sel');
+    card.innerHTML=`<b>${n}</b> · ★ ${r}<div class="votes"><span>Carne ${'●'.repeat(v[0])}</span><span>Pane ${'●'.repeat(v[1])}</span><span>Salse ${'●'.repeat(v[2])}</span>${real?'<span class="ok">Spiedo vero ✓</span>':'<span>Spiedo industriale</span>'}</div>`;card.classList.add('on')};
+   map.appendChild(p)});
+ },
+ codametro(d){
+  const range=d.querySelector('input'),min=d.querySelector('.min'),q=d.querySelector('.queue'),ora=d.querySelector('.ora');let k=1.25,shown=0;
+  const curve=h=>{const peak=(c,w,a)=>a*Math.exp(-((h-c)**2)/(2*w*w));return 4+peak(6.5,1,26)+peak(12,1.6,12)+peak(17.5,1.4,20)};
+  function upd(){const h=+range.value,m=Math.round(curve(h)*k);
+   ora.textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+   const from=shown,t0=performance.now();(function anim(t){const p=Math.min(1,(t-t0)/300);shown=Math.round(from+(m-from)*p);min.textContent=shown;if(p<1)requestAnimationFrame(anim)})(t0);
+   const n=Math.min(40,Math.round(m*1.1));while(q.children.length<n)q.appendChild(document.createElement('i'));while(q.children.length>n)q.lastChild.remove()}
+  range.oninput=upd;
+  d.querySelectorAll('.airports button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.airports button').forEach(x=>x.classList.remove('on'));b.classList.add('on');k=+b.dataset.k;upd()});
+  upd();
+ }
+};
+
+const startAt=APPS.findIndex(a=>'#'+a.id===location.hash);
+go(location.hash==='#tutte'?slides.length-1:startAt>=0?startAt+1:0);
+</script>
+</body>
+</html>
