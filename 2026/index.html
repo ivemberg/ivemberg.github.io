@@ -314,7 +314,7 @@ function el(html){const d=document.createElement('div');d.innerHTML=html.trim();
 slides.push(el(`<section class="slide intro" style="--c1:#2a2350;--c2:#7a6cff">
   <div class="year">2026</div>
   <h1>Sette app,<br><em>un anno.</em></h1>
-  <div class="orbit">${APPS.map((a,i)=>`<button data-go="${i+1}" aria-label="${a.name}"><img src="icone/${a.id}.jpg" alt=""></button>`).join('')}<div class="core">tocca<br>un'icona</div></div>
+  <div class="orbit">${APPS.map((a,i)=>`<button data-go="${i+1}" aria-label="${a.name}"><img src="icone/${a.id}.jpg" alt=""></button>`).join('')}</div>
   <button class="start" data-go="1">Inizia →</button>
 </section>`));
 
